@@ -1,4 +1,217 @@
-<script>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR 36 สิ่งของ พร้อมเสียงประกอบ</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: sans-serif;
+      background: transparent;
+      color: #ffffff;
+    }
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    #start-btn {
+      background: #10b981;
+      color: #06281e;
+      font-weight: bold;
+      padding: 14px 28px;
+      font-size: 17px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    #control-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    #status-text {
+      color: #ffffff;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    #sound-btn {
+      background: #2563eb;
+      border: none;
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #sound-btn.playing {
+      background: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="start-screen">
+    <h2>พร้อมเปิดกล้องส่องสิ่งของ AR</h2>
+    <p>สแกน QR เดียว แล้วส่องกล้องไปที่รูปสิ่งของแต่ละชิ้น</p>
+    <button id="start-btn" type="button">📷 เริ่มส่องกล้อง AR</button>
+  </div>
+
+  <div id="control-bar">
+    <span id="status-text">กดเริ่มส่องกล้อง AR</span>
+    <button id="sound-btn" type="button">🔊 เล่นเสียง</button>
+  </div>
+
+  <audio id="audio-0" src="./sound01.m4a" preload="none" loop></audio>
+  <audio id="audio-1" src="./sound02.m4a" preload="none" loop></audio>
+  <audio id="audio-2" src="./sound03.m4a" preload="none" loop></audio>
+  <audio id="audio-3" src="./sound04.m4a" preload="none" loop></audio>
+  <audio id="audio-4" src="./sound05.m4a" preload="none" loop></audio>
+  <audio id="audio-5" src="./sound06.m4a" preload="none" loop></audio>
+  <audio id="audio-6" src="./sound07.m4a" preload="none" loop></audio>
+  <audio id="audio-7" src="./sound08.m4a" preload="none" loop></audio>
+  <audio id="audio-8" src="./sound09.m4a" preload="none" loop></audio>
+  <audio id="audio-9" src="./sound10.m4a" preload="none" loop></audio>
+  <audio id="audio-10" src="./sound11.m4a" preload="none" loop></audio>
+  <audio id="audio-11" src="./sound12.m4a" preload="none" loop></audio>
+  <audio id="audio-12" src="./sound13.m4a" preload="none" loop></audio>
+  <audio id="audio-13" src="./sound14.m4a" preload="none" loop></audio>
+  <audio id="audio-14" src="./sound15.m4a" preload="none" loop></audio>
+  <audio id="audio-15" src="./sound16.m4a" preload="none" loop></audio>
+  <audio id="audio-16" src="./sound17.m4a" preload="none" loop></audio>
+  <audio id="audio-17" src="./sound18.m4a" preload="none" loop></audio>
+  <audio id="audio-18" src="./sound19.m4a" preload="none" loop></audio>
+  <audio id="audio-19" src="./sound20.m4a" preload="none" loop></audio>
+  <audio id="audio-20" src="./sound21.m4a" preload="none" loop></audio>
+  <audio id="audio-21" src="./sound22.m4a" preload="none" loop></audio>
+  <audio id="audio-22" src="./sound23.m4a" preload="none" loop></audio>
+  <audio id="audio-23" src="./sound24.m4a" preload="none" loop></audio>
+  <audio id="audio-24" src="./sound25.m4a" preload="none" loop></audio>
+  <audio id="audio-25" src="./sound26.m4a" preload="none" loop></audio>
+  <audio id="audio-26" src="./sound27.m4a" preload="none" loop></audio>
+  <audio id="audio-27" src="./sound28.m4a" preload="none" loop></audio>
+  <audio id="audio-28" src="./sound29.m4a" preload="none" loop></audio>
+  <audio id="audio-29" src="./sound30.m4a" preload="none" loop></audio>
+  <audio id="audio-30" src="./sound31.m4a" preload="none" loop></audio>
+  <audio id="audio-31" src="./sound32.m4a" preload="none" loop></audio>
+  <audio id="audio-32" src="./sound33.m4a" preload="none" loop></audio>
+  <audio id="audio-33" src="./sound34.m4a" preload="none" loop></audio>
+  <audio id="audio-34" src="./sound35.m4a" preload="none" loop></audio>
+  <audio id="audio-35" src="./sound36.m4a" preload="none" loop></audio>
+
+  <a-scene
+    id="ar-scene"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; maxTrack: 1;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <img id="overlay-0" src="./overlay01.png" />
+      <img id="overlay-1" src="./overlay02.png" />
+      <img id="overlay-2" src="./overlay03.png" />
+      <img id="overlay-3" src="./overlay04.png" />
+      <img id="overlay-4" src="./overlay05.png" />
+      <img id="overlay-5" src="./overlay06.png" />
+      <img id="overlay-6" src="./overlay07.png" />
+      <img id="overlay-7" src="./overlay08.png" />
+      <img id="overlay-8" src="./overlay09.png" />
+      <img id="overlay-9" src="./overlay10.png" />
+      <img id="overlay-10" src="./overlay11.png" />
+      <img id="overlay-11" src="./overlay12.png" />
+      <img id="overlay-12" src="./overlay13.png" />
+      <img id="overlay-13" src="./overlay14.png" />
+      <img id="overlay-14" src="./overlay15.png" />
+      <img id="overlay-15" src="./overlay16.png" />
+      <img id="overlay-16" src="./overlay17.png" />
+      <img id="overlay-17" src="./overlay18.png" />
+      <img id="overlay-18" src="./overlay19.png" />
+      <img id="overlay-19" src="./overlay20.png" />
+      <img id="overlay-20" src="./overlay21.png" />
+      <img id="overlay-21" src="./overlay22.png" />
+      <img id="overlay-22" src="./overlay23.png" />
+      <img id="overlay-23" src="./overlay24.png" />
+      <img id="overlay-24" src="./overlay25.png" />
+      <img id="overlay-25" src="./overlay26.png" />
+      <img id="overlay-26" src="./overlay27.png" />
+      <img id="overlay-27" src="./overlay28.png" />
+      <img id="overlay-28" src="./overlay29.png" />
+      <img id="overlay-29" src="./overlay30.png" />
+      <img id="overlay-30" src="./overlay31.png" />
+      <img id="overlay-31" src="./overlay32.png" />
+      <img id="overlay-32" src="./overlay33.png" />
+      <img id="overlay-33" src="./overlay34.png" />
+      <img id="overlay-34" src="./overlay35.png" />
+      <img id="overlay-35" src="./overlay36.png" />
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-entity id="target-0" mindar-image-target="targetIndex: 0"><a-plane src="#overlay-0" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-1" mindar-image-target="targetIndex: 1"><a-plane src="#overlay-1" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-2" mindar-image-target="targetIndex: 2"><a-plane src="#overlay-2" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-3" mindar-image-target="targetIndex: 3"><a-plane src="#overlay-3" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-4" mindar-image-target="targetIndex: 4"><a-plane src="#overlay-4" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-5" mindar-image-target="targetIndex: 5"><a-plane src="#overlay-5" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-6" mindar-image-target="targetIndex: 6"><a-plane src="#overlay-6" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-7" mindar-image-target="targetIndex: 7"><a-plane src="#overlay-7" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-8" mindar-image-target="targetIndex: 8"><a-plane src="#overlay-8" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-9" mindar-image-target="targetIndex: 9"><a-plane src="#overlay-9" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-10" mindar-image-target="targetIndex: 10"><a-plane src="#overlay-10" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-11" mindar-image-target="targetIndex: 11"><a-plane src="#overlay-11" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-12" mindar-image-target="targetIndex: 12"><a-plane src="#overlay-12" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-13" mindar-image-target="targetIndex: 13"><a-plane src="#overlay-13" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-14" mindar-image-target="targetIndex: 14"><a-plane src="#overlay-14" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-15" mindar-image-target="targetIndex: 15"><a-plane src="#overlay-15" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-16" mindar-image-target="targetIndex: 16"><a-plane src="#overlay-16" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-17" mindar-image-target="targetIndex: 17"><a-plane src="#overlay-17" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-18" mindar-image-target="targetIndex: 18"><a-plane src="#overlay-18" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-19" mindar-image-target="targetIndex: 19"><a-plane src="#overlay-19" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-20" mindar-image-target="targetIndex: 20"><a-plane src="#overlay-20" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-21" mindar-image-target="targetIndex: 21"><a-plane src="#overlay-21" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-22" mindar-image-target="targetIndex: 22"><a-plane src="#overlay-22" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-23" mindar-image-target="targetIndex: 23"><a-plane src="#overlay-23" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-24" mindar-image-target="targetIndex: 24"><a-plane src="#overlay-24" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-25" mindar-image-target="targetIndex: 25"><a-plane src="#overlay-25" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-26" mindar-image-target="targetIndex: 26"><a-plane src="#overlay-26" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-27" mindar-image-target="targetIndex: 27"><a-plane src="#overlay-27" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-28" mindar-image-target="targetIndex: 28"><a-plane src="#overlay-28" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-29" mindar-image-target="targetIndex: 29"><a-plane src="#overlay-29" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-30" mindar-image-target="targetIndex: 30"><a-plane src="#overlay-30" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-31" mindar-image-target="targetIndex: 31"><a-plane src="#overlay-31" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-32" mindar-image-target="targetIndex: 32"><a-plane src="#overlay-32" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-33" mindar-image-target="targetIndex: 33"><a-plane src="#overlay-33" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-34" mindar-image-target="targetIndex: 34"><a-plane src="#overlay-34" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+    <a-entity id="target-35" mindar-image-target="targetIndex: 35"><a-plane src="#overlay-35" position="0 0 0.05" height="0.6" width="1.0" transparent="true"></a-plane></a-entity>
+  </a-scene>
+
+  <script>
     const sceneEl = document.getElementById('ar-scene');
     const startScreen = document.getElementById('start-screen');
     const startBtn = document.getElementById('start-btn');
@@ -13,7 +226,6 @@
     }));
 
     let activeAudio = null;
-    let arStarted = false;
 
     function stopAllAudio() {
       items.forEach(({ audio }) => {
@@ -25,19 +237,13 @@
       soundBtn.textContent = '🔊 เล่นเสียง';
     }
 
-    function startARCamera() {
+    startBtn.addEventListener('click', () => {
       startScreen.style.display = 'none';
+      statusText.textContent = 'กำลังเปิดกล้อง...';
       const arSystem = sceneEl.systems && sceneEl.systems['mindar-image-system'];
-      if (arSystem && !arStarted) {
-        arStarted = true;
+      if (arSystem) {
         arSystem.start();
       }
-      sceneEl.emit('arReady');
-    }
-
-    startBtn.addEventListener('click', startARCamera);
-    sceneEl.addEventListener('loaded', () => {
-      statusText.textContent = 'พร้อมส่องรูปสิ่งของ';
     });
 
     items.forEach(({ index, label, audio }) => {
@@ -86,4 +292,7 @@
         soundBtn.textContent = '🔊 เล่นเสียง';
       }
     });
+  </script>
+</body>
+</html>
   </script>
